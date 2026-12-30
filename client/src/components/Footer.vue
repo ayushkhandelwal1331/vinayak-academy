@@ -71,7 +71,7 @@ function goContact(e) {
                 :href="route.path === '/' ? '#reviews' : '/#reviews'"
                 class="text-white/80 hover:text-accent transition"
                 @click="goSection($event, 'reviews')"
-                >Reviews</a
+                >Learning approach</a
               >
             </li>
             <li>

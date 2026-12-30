@@ -1,33 +1,8 @@
 <script setup>
 import FadeInBlock from './FadeInBlock.vue';
 
-const subjects = [
-  {
-    icon: '🔢',
-    name: 'Mathematics',
-    description: 'Building logical thinking and problem-solving skills',
-  },
-  {
-    icon: '🔬',
-    name: 'Science',
-    description: 'Exploring the world through experiments and concepts',
-  },
-  {
-    icon: '📖',
-    name: 'English',
-    description: 'Grammar, comprehension, and communication skills',
-  },
-  {
-    icon: '🗣️',
-    name: 'Hindi',
-    description: 'Language fluency and literature understanding',
-  },
-  {
-    icon: '🌍',
-    name: 'Social Studies',
-    description: 'History, Geography, Civics made interesting',
-  },
-];
+import { RouterLink } from 'vue-router';
+import { subjects, subjectPath } from '../seo/pages';
 </script>
 
 <template>
@@ -45,12 +20,15 @@ const subjects = [
           >
             <span class="text-3xl" aria-hidden="true">{{ s.icon }}</span>
             <h3 class="font-display mt-3 text-lg font-semibold text-dark">{{ s.name }}</h3>
-            <p class="text-dark/75 mt-2 flex-1 text-sm leading-relaxed">{{ s.description }}</p>
+            <p class="text-dark/75 mt-2 flex-1 text-sm leading-relaxed">{{ s.short }}</p>
             <span
               class="bg-light text-primary mt-4 inline-flex w-fit rounded-full px-3 py-1 text-xs font-bold"
             >
-              Class 5 to 10
+              Classes {{ s.grades }}
             </span>
+            <RouterLink :to="subjectPath(s)" class="text-primary mt-4 font-semibold hover:underline">
+              Explore {{ s.name }} tuition →
+            </RouterLink>
           </article>
         </div>
       </div>

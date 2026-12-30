@@ -1,6 +1,6 @@
 # Vinayak Academy
 
-Full-stack marketing site and enquiry API for **Vinayak Academy** — online tuition for Class 1–10.
+Full-stack marketing site and enquiry API for **Vinayak Academy** — online tuition for Classes 5–10.
 
 ## Tech stack
 
@@ -95,3 +95,19 @@ The Vite dev server proxies `/api` to `http://localhost:5001` (same port as `POR
 ## License
 
 Private project — © 2025 Vinayak Academy.
+
+
+## SEO and Vercel hosting
+
+The client build now prerenders every public Vue route into HTML using Vue's server renderer. This keeps the existing Vue Router and enquiry store while giving search engines readable page content and unique titles, descriptions and canonical URLs without waiting for JavaScript. The sitemap is generated from the same route metadata.
+
+Deploy the Vercel project with **client** as its Root Directory, Vite as its framework, `npm run build` as its build command, and `dist` as its output directory. The `client/vercel.json` enables extensionless static URLs and the legacy /free-demo redirect. Preserve the production `VITE_API_URL` value; the backend is unchanged.
+
+Before merging:
+- Run `cd client && npm ci && npm run build`.
+- Test the preview deployment by loading /book-demo, /contact, /faq and all five subject pages directly and refreshing.
+- Confirm form validation and the real API configuration, and agree on any real test enquiry before sending it.
+- Verify /robots.txt and /sitemap.xml return the expected files and that an unknown path returns 404.
+- Verify the published domain in Google Search Console and submit https://vinayakacademy.in/sitemap.xml. Monitor indexed pages, impressions and clicks; rankings and student enquiries are not guaranteed.
+
+The original ReviewsSection contained explicitly labelled placeholder testimonials. The replacement uses a factual demo-class section instead, which can be replaced with genuine, approved parent/student feedback later. Verify the remaining qualifications, board coverage and FAQ service terms with the tutor before publishing.

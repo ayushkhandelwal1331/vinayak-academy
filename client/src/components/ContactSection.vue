@@ -15,9 +15,9 @@ defineProps({
 const enquiry = useEnquiryStore();
 const { form, errors, submitting, successMessage, errorMessage } = storeToRefs(enquiry);
 
-const grades = Array.from({ length: 10 }, (_, i) => ({
-  value: `Class ${i + 1}`,
-  label: `Class ${i + 1}`,
+const grades = Array.from({ length: 6 }, (_, i) => ({
+  value: `Class ${i + 5}`,
+  label: `Class ${i + 5}`,
 }));
 
 const subjects = [
@@ -42,9 +42,9 @@ const subjects = [
   >
     <FadeInBlock>
       <div :class="embedded ? 'mx-auto w-full max-w-2xl' : 'mx-auto max-w-xl'">
-        <h2 class="font-display text-primary text-center text-3xl font-bold sm:text-4xl">
+        <component :is="embedded ? 'h2' : 'h1'" class="font-display text-primary text-center text-3xl font-bold sm:text-4xl">
           {{ heading }}
-        </h2>
+        </component>
         <p class="text-dark/75 mt-3 text-center text-sm sm:text-base">
           {{ subheading }}
         </p>

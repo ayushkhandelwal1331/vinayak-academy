@@ -48,7 +48,7 @@ const subjects = [
               Ruchi Khandelwal (M.A., M.Ed.)
             </h3>
             <p class="text-dark/85 leading-relaxed">
-              A dedicated and passionate educator with over 20+ years of experience in tutoring.
+              A dedicated and passionate educator teaching since 2009.
               Specializing in making complex concepts simple and building a strong foundation for
               students from Class 5 to 10.
             </p>
@@ -107,11 +107,11 @@ const subjects = [
             aria-label="Academy highlights"
           >
             <p class="text-center text-sm font-semibold text-dark sm:text-base">
-              <span class="text-primary">300+</span> Students Taught
+              <span class="text-primary">One-to-one</span> Online Tuition
             </p>
             <span class="text-accent/40 hidden sm:inline" aria-hidden="true">|</span>
             <p class="text-center text-sm font-semibold text-dark sm:text-base">
-              <span class="text-primary">20+</span> Years Experience
+              <span class="text-primary">Since 2009</span> Teaching
             </p>
             <span class="text-accent/40 hidden sm:inline" aria-hidden="true">|</span>
             <p class="text-center text-sm font-semibold text-dark sm:text-base">

@@ -19,17 +19,17 @@ const FAQ_DATA = [
   {
     category: 'general',
     q: 'What is Vinayak Academy?',
-    a: 'Vinayak Academy is an online tuition platform founded by Ruchi Khandelwal (M.A., M.Ed., B.Ed.) with over 20 years of teaching experience. We offer personalized online coaching for students from Class 1 to Class 10.',
+    a: 'Vinayak Academy is an online tuition platform founded by Ruchi Khandelwal (M.A., M.Ed., B.Ed.) who has been teaching since 2009. We offer personalized online coaching for students from Class 5 to Class 10.',
   },
   {
     category: 'general',
     q: 'Who is the teacher?',
-    a: 'Ruchi Khandelwal — a highly qualified educator with M.A., M.Ed., and B.Ed. degrees and 20+ years of experience in teaching Mathematics, Science, English, Hindi and Social Studies.',
+    a: 'Ruchi Khandelwal — a highly qualified educator with M.A., M.Ed., and B.Ed. degrees and teaching experience since 2009 in Mathematics, Science, English, Hindi and Social Studies.',
   },
   {
     category: 'general',
     q: 'Which boards do you cover?',
-    a: 'We cover CBSE, ICSE and State Board curriculums for Class 1 to Class 10.',
+    a: 'We cover CBSE, ICSE and State Board curriculums for Class 5 to Class 10.',
   },
   {
     category: 'general',
