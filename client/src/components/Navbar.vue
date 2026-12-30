@@ -13,7 +13,7 @@ const sectionLinks = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
   { id: 'subjects', label: 'Subjects' },
-  { id: 'reviews', label: 'Reviews' },
+  { id: 'reviews', label: 'Learning Approach' },
 ];
 
 function onScroll() {

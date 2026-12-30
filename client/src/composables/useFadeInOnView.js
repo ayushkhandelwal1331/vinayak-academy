@@ -6,7 +6,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
  */
 export function useFadeInOnView(options = {}) {
   const root = ref(null);
-  const isVisible = ref(false);
+  const isVisible = ref(true);
   const threshold = options.threshold ?? 0.12;
   const once = options.once !== false;
 
@@ -17,6 +17,11 @@ export function useFadeInOnView(options = {}) {
     if (!el || typeof IntersectionObserver === 'undefined') {
       isVisible.value = true;
       return;
+    }
+
+    if (el.getBoundingClientRect().top > window.innerHeight &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      isVisible.value = false;
     }
 
     observer = new IntersectionObserver(

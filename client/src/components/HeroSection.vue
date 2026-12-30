@@ -25,10 +25,10 @@
       <h1
         class="font-display text-dark text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-6xl"
       >
-        Learn with Confidence, Grow with Clarity
+        Personalised Online Tuition for Classes 5–10
       </h1>
       <p class="mx-auto mt-5 max-w-2xl text-base text-dark/80 sm:text-lg">
-        Online tuition classes for Class 5 – 10 | Maths, Science, English, Hindi &amp; Social Studies
+        Learn with confidence through one-to-one classes in Maths, Science, English, Hindi &amp; Social Studies.
       </p>
     </div>
   </section>
