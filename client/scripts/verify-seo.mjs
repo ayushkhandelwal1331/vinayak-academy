@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pages, SITE_URL } from '../src/seo/pages.js';
+import { buildDemoLink, subjectOptions } from '../src/seo/demo.js';
 
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const robots = await readFile('dist/robots.txt', 'utf8');
@@ -40,4 +41,16 @@ assert.equal((guide.match(/<details(?:\s|>)/g) || []).length, 5);
 assert.ok(guide.includes('href="/book-demo"') && guide.includes('href="/online-maths-tuition"'));
 assert.ok(home.includes('google-site-verification'), 'Search Console verification tag missing');
 console.log('PASS guide cross-links, grade content, answers and Search Console verification');
+assert.equal(subjectOptions(5).length, 3);
+assert.equal(subjectOptions(7).length, 5);
+assert.equal(buildDemoLink(5,'maths'), null);
+assert.equal(buildDemoLink('', 'maths'), null);
+const whatsapp = new URL(buildDemoLink(7,'maths'));
+assert.equal(whatsapp.hostname,'wa.me');
+assert.equal(whatsapp.pathname,'/917000679090');
+assert.ok(whatsapp.searchParams.get('text').includes('Class 7 (Mathematics)'));
+const demo = await readFile('dist/book-demo.html','utf8');
+assert.ok(demo.includes('booking-demo-grade') && demo.includes('booking-demo-subject'));
+assert.ok(home.includes('home-demo-grade') && home.includes('home-demo-subject') && home.includes('/ruchi-portrait.webp') && home.includes('/academy-logo.webp') && home.includes('(M.A., M.Ed.)'));
+console.log('PASS demo link generation, class eligibility and real tutor/brand assets');
 console.log('SEO artifacts verified:', paths.length, 'pages');

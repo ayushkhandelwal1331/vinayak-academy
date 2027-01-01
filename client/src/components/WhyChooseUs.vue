@@ -1,49 +1,23 @@
 <script setup>
-import FadeInBlock from './FadeInBlock.vue';
-
 const features = [
-  {
-    icon: '👩‍🏫',
-    title: 'Personal Attention',
-    text: 'One-to-One interactive live classes for each student',
-  },
-  {
-    icon: '📅',
-    title: 'Flexible Timings',
-    text: 'Schedule classes at your convenience, 7 days a week',
-  },
-  {
-    icon: '📝',
-    title: 'Regular Assessments',
-    text: 'Weekly tests and monthly progress reports for every student',
-  },
-  {
-    icon: '💬',
-    title: 'Doubt Support',
-    text: 'WhatsApp doubt support between classes, always accessible',
-  },
+  { icon:'01', title:'One-to-one attention', text:'Live online classes that focus on your child rather than a large group.' },
+  { icon:'02', title:'Understand the why', text:'Break tricky concepts into clear steps and connect them to examples.' },
+  { icon:'03', title:'Practise with purpose', text:'Work through school topics and similar questions to build confidence.' },
+  { icon:'04', title:'Learn at a suitable pace', text:'Discuss school needs, available timings and regular classes with the tutor.' },
 ];
 </script>
-
 <template>
-  <section class="bg-white px-4 pb-16 pt-8 sm:px-6 sm:pb-20 sm:pt-10 lg:px-8">
-    <FadeInBlock>
-      <div class="mx-auto max-w-6xl">
-        <h2 class="font-display text-primary mb-10 text-center text-3xl font-bold sm:text-4xl">
-          Why Students Love Vinayak Academy
-        </h2>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div
-            v-for="f in features"
-            :key="f.title"
-            class="border-light rounded-2xl border bg-gradient-to-br from-white to-light/50 p-6 shadow-sm"
-          >
-            <span class="text-3xl" aria-hidden="true">{{ f.icon }}</span>
-            <h3 class="font-display mt-3 text-lg font-semibold text-dark">{{ f.title }}</h3>
-            <p class="text-dark/80 mt-2 text-sm leading-relaxed">{{ f.text }}</p>
-          </div>
-        </div>
+  <section class="bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-center text-xs font-bold uppercase tracking-[0.16em] text-[#8f691c]">How we teach</p>
+      <h2 class="font-display mt-3 text-center text-3xl font-bold text-[#153965] sm:text-4xl">Support that puts your child first.</h2>
+      <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <article v-for="f in features" :key="f.title" class="rounded-2xl border border-slate-200 bg-[#fafbfc] p-5 transition hover:border-[#cda751] hover:bg-white hover:shadow-md">
+          <span class="font-display text-2xl font-bold text-[#927125]" aria-hidden="true">{{ f.icon }}</span>
+          <h3 class="font-display mt-3 text-xl font-bold text-[#153965]">{{ f.title }}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">{{ f.text }}</p>
+        </article>
       </div>
-    </FadeInBlock>
+    </div>
   </section>
 </template>

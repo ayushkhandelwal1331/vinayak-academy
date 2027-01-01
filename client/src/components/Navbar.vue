@@ -83,14 +83,15 @@ onUnmounted(() => {
     <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
       <a
         href="/"
-        class="font-display text-lg font-semibold text-primary sm:text-xl"
+        class="flex shrink-0 items-center gap-2 font-display text-lg font-semibold text-[#153965] sm:text-xl"
         @click="handleLogoClick"
       >
-        Vinayak Academy 🎓
+        <img src="/academy-logo.webp" alt="" width="42" height="42" class="h-10 w-10 rounded-lg" />
+        <span>Vinayak Academy</span>
       </a>
 
       <!-- Desktop links -->
-      <ul class="hidden items-center gap-8 md:flex">
+      <ul class="hidden items-center gap-5 lg:flex xl:gap-7">
         <li v-for="link in sectionLinks" :key="link.id">
           <a
             :href="route.path === '/' ? `#${link.id}` : `/#${link.id}`"
@@ -123,8 +124,7 @@ onUnmounted(() => {
         <li>
           <a
             href="/book-demo"
-            class="text-dark/80 hover:text-accent font-sans text-sm font-semibold transition-colors"
-            :class="{ 'text-primary': route.name === 'book-demo' }"
+            class="rounded-xl bg-[#153965] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#0c2a4b]"
             @click="goBookDemo"
           >
             Book Demo
@@ -135,7 +135,7 @@ onUnmounted(() => {
       <!-- Mobile menu button -->
       <button
         type="button"
-        class="text-dark hover:text-primary inline-flex items-center justify-center rounded-lg p-2 md:hidden"
+        class="text-dark hover:text-primary inline-flex items-center justify-center rounded-lg p-2 lg:hidden"
         aria-label="Toggle menu"
         :aria-expanded="mobileMenuOpen"
         @click="ui.toggleMobileMenu()"
@@ -153,7 +153,7 @@ onUnmounted(() => {
     <!-- Mobile panel -->
     <div
       v-show="mobileMenuOpen"
-      class="border-t border-light bg-white px-4 py-4 shadow-inner md:hidden"
+      class="border-t border-light bg-white px-4 py-4 shadow-inner lg:hidden"
     >
       <ul class="flex flex-col gap-3">
         <li v-for="link in sectionLinks" :key="link.id">
