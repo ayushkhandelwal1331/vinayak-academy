@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pages, SITE_URL } from '../src/seo/pages.js';
 import { buildDemoLink, subjectOptions } from '../src/seo/demo.js';
+import { assessmentGrades, assessmentSubjects, getQuestions, assess } from '../src/learning/assessment.js';
 
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 const robots = await readFile('dist/robots.txt', 'utf8');
@@ -53,4 +54,31 @@ const demo = await readFile('dist/book-demo.html','utf8');
 assert.ok(demo.includes('booking-demo-grade') && demo.includes('booking-demo-subject'));
 assert.ok(home.includes('home-demo-grade') && home.includes('home-demo-subject') && home.includes('/ruchi-portrait.webp') && home.includes('/academy-logo.webp') && home.includes('(M.A., M.Ed.)'));
 console.log('PASS demo link generation, class eligibility and real tutor/brand assets');
+const assessmentPage = await readFile('dist/free-learning-assessment.html','utf8');
+assert.ok(home.includes('href="/free-learning-assessment"'));
+assert.ok(maths.includes('/free-learning-assessment?subject=maths'));
+assert.ok(science.includes('/free-learning-assessment?subject=science'));
+assert.ok(assessmentPage.includes('Free 5-minute learning assessment') && assessmentPage.includes('No registration'));
+const expectedKeys = {
+  '6-maths': [1,3,0,2,1], '7-maths': [1,3,0,2,1], '8-maths': [2,0,3,1,2],
+  '6-science': [0,3,1,2,0], '7-science': [1,3,0,2,1], '8-science': [2,0,3,1,2],
+};
+for(const grade of assessmentGrades) for(const {slug} of assessmentSubjects) {
+  const questions = getQuestions(grade,slug);
+  assert.equal(questions.length,5);
+  assert.equal(new Set(questions.map(q=>q.topic)).size,5);
+  assert.deepEqual(questions.map(q=>q.correct),expectedKeys[grade+'-'+slug]);
+  for(const q of questions) {
+    assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);
+    assert.ok(q.options[q.correct] && q.explanation && q.practice);
+  }
+  const perfect=assess(questions,questions.map(q=>q.correct));
+  assert.equal(perfect.score,5);assert.equal(perfect.focus.length,0);assert.equal(perfect.strengths.length,5);
+  const wrong=assess(questions,questions.map(q=>(q.correct+1)%4));
+  assert.equal(wrong.score,0);assert.equal(wrong.focus.length,5);
+  const mixed=assess(questions,questions.map((q,i)=>i%2?q.correct:(q.correct+1)%4));
+  assert.equal(mixed.score,2);assert.equal(mixed.focus.length,3);
+}
+assert.deepEqual(getQuestions(10,'maths'),[]);
+console.log('PASS six quiz sets, thirty answer keys, scoring and resource links');
 console.log('SEO artifacts verified:', paths.length, 'pages');
