@@ -9,3 +9,13 @@ html {
 body {
   @apply font-sans text-dark antialiased;
 }
+
+@keyframes va-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.va-appear { animation: va-enter 550ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .va-appear { animation: none; }
+}

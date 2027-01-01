@@ -15,10 +15,10 @@ import FloatingWhatsApp from '../components/FloatingWhatsApp.vue';
     <Navbar />
     <main>
       <HeroSection />
-      <AboutSection />
       <CtaAndStatsSection />
-      <WhyChooseUs />
       <SubjectsSection />
+      <WhyChooseUs />
+      <AboutSection />
       <ReviewsSection />
     </main>
     <Footer />

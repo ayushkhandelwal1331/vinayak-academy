@@ -18,7 +18,7 @@ defineProps({ subject: { type: Object, required: true } });
           <p class="mt-5 text-4xl" aria-hidden="true">{{ subject.icon }}</p>
           <h1 class="font-display text-dark mt-4 text-3xl font-bold sm:text-5xl">{{ subject.title }}</h1>
           <p class="text-dark/80 mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:text-lg">{{ subject.intro }}</p>
-          <RouterLink to="/book-demo" class="bg-primary hover:bg-primary/90 mt-8 inline-block rounded-xl px-8 py-3.5 font-semibold text-white shadow-lg">Book a free demo class</RouterLink>
+          <RouterLink :to="{path:'/book-demo',query:{subject:subject.slug}}" class="bg-primary hover:bg-primary/90 mt-8 inline-block rounded-xl px-8 py-3.5 font-semibold text-white shadow-lg">Book a free demo class</RouterLink>
         </div>
       </section>
       <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
@@ -47,7 +47,7 @@ defineProps({ subject: { type: Object, required: true } });
         <p class="text-dark/80 mt-4 leading-relaxed">{{ subject.approach }}</p>
         <p class="text-dark/80 mt-4 leading-relaxed">Meet tutor Ruchi Khandelwal and discuss your learning needs in a free demo. Ask about availability, your school curriculum and fees before choosing regular classes.</p>
         <div class="mt-8 flex flex-wrap gap-4">
-          <RouterLink to="/book-demo" class="bg-primary rounded-xl px-6 py-3 font-semibold text-white">Request a demo</RouterLink>
+          <RouterLink :to="{path:'/book-demo',query:{subject:subject.slug}}" class="bg-primary rounded-xl px-6 py-3 font-semibold text-white">Request a demo</RouterLink>
           <RouterLink to="/contact" class="border-primary text-primary rounded-xl border px-6 py-3 font-semibold">Ask a question</RouterLink>
         </div>
       </section>
