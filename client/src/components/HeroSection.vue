@@ -34,12 +34,12 @@ import { RouterLink } from 'vue-router';
       <div class="relative mx-auto w-full max-w-md lg:max-w-none">
         <div class="relative overflow-hidden rounded-[1.75rem] border border-white/80 bg-[#152f50] shadow-xl shadow-[#153965]/15">
           <div class="relative h-[23rem] overflow-hidden sm:h-[27rem] lg:h-[29rem]">
-            <img src="/tutor.png" alt="Ruchi Khandelwal, Vinayak Academy online tutor" width="768" height="1024" fetchpriority="high" class="h-full w-full object-cover object-[50%_47%]"/>
+            <img src="/ruchi-portrait.webp" alt="Ruchi Khandelwal, Vinayak Academy online tutor" width="800" height="1000" fetchpriority="high" class="h-full w-full object-cover object-[50%_35%]"/>
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#102942]/70 to-transparent"></div>
             <div class="absolute bottom-5 left-5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#153965] shadow-sm">Meet your tutor</div>
           </div>
           <div class="px-6 py-5 text-white">
-            <p class="font-display text-2xl font-bold">Ruchi Khandelwal</p>
+            <p class="font-display text-2xl font-bold">Ruchi Khandelwal <span class="font-sans whitespace-nowrap text-sm font-semibold text-blue-100">(M.A., M.Ed.)</span></p>
             <p class="mt-1 text-sm leading-relaxed text-blue-100">One teacher. Personal attention. Time to ask questions.</p>
           </div>
         </div>

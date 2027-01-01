@@ -51,6 +51,6 @@ assert.equal(whatsapp.pathname,'/917000679090');
 assert.ok(whatsapp.searchParams.get('text').includes('Class 7 (Mathematics)'));
 const demo = await readFile('dist/book-demo.html','utf8');
 assert.ok(demo.includes('booking-demo-grade') && demo.includes('booking-demo-subject'));
-assert.ok(home.includes('home-demo-grade') && home.includes('home-demo-subject') && home.includes('/tutor.png') && home.includes('/academy-logo.webp'));
+assert.ok(home.includes('home-demo-grade') && home.includes('home-demo-subject') && home.includes('/ruchi-portrait.webp') && home.includes('/academy-logo.webp') && home.includes('(M.A., M.Ed.)'));
 console.log('PASS demo link generation, class eligibility and real tutor/brand assets');
 console.log('SEO artifacts verified:', paths.length, 'pages');
