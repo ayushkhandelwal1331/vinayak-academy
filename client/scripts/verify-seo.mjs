@@ -27,4 +27,17 @@ for (const path of paths) {
   assert.ok(!schema.aggregateRating && !schema.review);
   console.log('PASS', path);
 }
+const maths = await readFile('dist/online-maths-tuition.html', 'utf8');
+const science = await readFile('dist/online-science-tuition.html', 'utf8');
+const home = await readFile('dist/index.html', 'utf8');
+const guide = await readFile('dist/lcm-hcf-word-problems.html', 'utf8');
+for (const html of [home, maths]) assert.ok(html.includes('href="/lcm-hcf-word-problems"'), 'Missing resource link');
+for (const grade of [6, 7, 8]) {
+  assert.ok(maths.includes(`Class ${grade} Maths tuition`));
+  assert.ok(science.includes(`Class ${grade} Science tuition`));
+}
+assert.equal((guide.match(/<details(?:\s|>)/g) || []).length, 5);
+assert.ok(guide.includes('href="/book-demo"') && guide.includes('href="/online-maths-tuition"'));
+assert.ok(home.includes('google-site-verification'), 'Search Console verification tag missing');
+console.log('PASS guide cross-links, grade content, answers and Search Console verification');
 console.log('SEO artifacts verified:', paths.length, 'pages');

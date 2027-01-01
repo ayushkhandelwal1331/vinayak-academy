@@ -5,6 +5,7 @@ import ContactUs from '../views/ContactUs.vue';
 import FAQView from '../views/FAQView.vue';
 
 import SubjectView from '../views/SubjectView.vue';
+import LcmHcfGuide from '../views/LcmHcfGuide.vue';
 import { subjects, subjectPath } from '../seo/pages';
 
 export function makeRouter() {
@@ -39,6 +40,11 @@ export function makeRouter() {
       path: '/faq',
       name: 'faq',
       component: FAQView,
+    },
+    {
+      path: '/lcm-hcf-word-problems',
+      name: 'lcm-hcf-guide',
+      component: LcmHcfGuide,
     },
     ...subjects.map(subject => ({
       path: subjectPath(subject),
