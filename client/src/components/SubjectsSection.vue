@@ -31,6 +31,14 @@ import { subjects, subjectPath } from '../seo/pages';
             </RouterLink>
           </article>
         </div>
+        <article class="mt-8 rounded-2xl border border-light bg-white p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div>
+            <p class="text-primary text-xs font-semibold uppercase tracking-wide">Free maths resource · Classes 6–8</p>
+            <h3 class="font-display text-dark mt-2 text-xl font-semibold">LCM or HCF? Learn with word problems</h3>
+            <p class="text-dark/75 mt-2 text-sm">Two step-by-step examples and five practice questions with answers.</p>
+          </div>
+          <RouterLink to="/lcm-hcf-word-problems" class="text-primary mt-4 inline-block shrink-0 font-semibold hover:underline sm:mt-0">Try the guide →</RouterLink>
+        </article>
       </div>
     </FadeInBlock>
   </section>

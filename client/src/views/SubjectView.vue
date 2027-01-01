@@ -27,6 +27,22 @@ defineProps({ subject: { type: Object, required: true } });
         <ul class="mt-6 grid gap-4 sm:grid-cols-2">
           <li v-for="topic in subject.topics" :key="topic" class="border-light rounded-2xl border bg-light/40 p-5 text-dark">{{ topic }}</li>
         </ul>
+        <section v-if="subject.gradeFocus" class="mt-12">
+          <h2 class="font-display text-primary text-2xl font-bold sm:text-3xl">Learning support by class</h2>
+          <p class="text-dark/75 mt-3">These are examples of topics; lessons follow your child's current school syllabus and learning needs.</p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            <article v-for="grade in subject.gradeFocus" :key="grade.title" class="rounded-2xl border border-light p-5">
+              <h3 class="font-display text-dark text-lg font-semibold">{{ grade.title }}</h3>
+              <p class="text-dark/80 mt-2 leading-relaxed">{{ grade.detail }}</p>
+            </article>
+          </div>
+        </section>
+        <section v-if="subject.slug === 'maths'" class="mt-10 rounded-2xl border border-light bg-light/40 p-6">
+          <p class="text-primary text-sm font-semibold">Free learning resource · Classes 6–8</p>
+          <h2 class="font-display text-dark mt-2 text-2xl font-bold">LCM and HCF word problems</h2>
+          <p class="text-dark/80 mt-3">Not sure whether to find the LCM or HCF? Try two worked examples and five practice questions with explained answers.</p>
+          <RouterLink to="/lcm-hcf-word-problems" class="text-primary mt-4 inline-block font-semibold hover:underline">Read the free maths guide →</RouterLink>
+        </section>
         <h2 class="font-display text-primary mt-12 text-2xl font-bold sm:text-3xl">How a lesson can help</h2>
         <p class="text-dark/80 mt-4 leading-relaxed">{{ subject.approach }}</p>
         <p class="text-dark/80 mt-4 leading-relaxed">Meet tutor Ruchi Khandelwal and discuss your learning needs in a free demo. Ask about availability, your school curriculum and fees before choosing regular classes.</p>
