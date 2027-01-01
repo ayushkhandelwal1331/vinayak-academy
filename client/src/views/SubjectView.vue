@@ -18,7 +18,10 @@ defineProps({ subject: { type: Object, required: true } });
           <p class="mt-5 text-4xl" aria-hidden="true">{{ subject.icon }}</p>
           <h1 class="font-display text-dark mt-4 text-3xl font-bold sm:text-5xl">{{ subject.title }}</h1>
           <p class="text-dark/80 mx-auto mt-5 max-w-2xl text-base leading-relaxed sm:text-lg">{{ subject.intro }}</p>
-          <RouterLink :to="{path:'/book-demo',query:{subject:subject.slug}}" class="bg-primary hover:bg-primary/90 mt-8 inline-block rounded-xl px-8 py-3.5 font-semibold text-white shadow-lg">Book a free demo class</RouterLink>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <RouterLink :to="{path:'/book-demo',query:{subject:subject.slug}}" class="bg-primary hover:bg-primary/90 inline-block rounded-xl px-8 py-3.5 font-semibold text-white shadow-lg">Book a free demo class</RouterLink>
+            <RouterLink v-if="['maths','science'].includes(subject.slug)" :to="{path:'/free-learning-assessment',query:{subject:subject.slug}}" class="border-primary text-primary inline-block rounded-xl border px-6 py-3.5 font-semibold hover:bg-white">Try free assessment →</RouterLink>
+          </div>
         </div>
       </section>
       <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">

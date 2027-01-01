@@ -6,6 +6,7 @@ import FAQView from '../views/FAQView.vue';
 
 import SubjectView from '../views/SubjectView.vue';
 import LcmHcfGuide from '../views/LcmHcfGuide.vue';
+import LearningAssessment from '../views/LearningAssessment.vue';
 import { subjects, subjectPath } from '../seo/pages';
 
 export function makeRouter() {
@@ -45,6 +46,11 @@ export function makeRouter() {
       path: '/lcm-hcf-word-problems',
       name: 'lcm-hcf-guide',
       component: LcmHcfGuide,
+    },
+    {
+      path: '/free-learning-assessment',
+      name: 'free-learning-assessment',
+      component: LearningAssessment,
     },
     ...subjects.map(subject => ({
       path: subjectPath(subject),

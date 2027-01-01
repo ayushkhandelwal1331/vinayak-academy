@@ -67,6 +67,7 @@ const basePages = {
   '/': { title: 'Online Tuition for Classes 5–10 | Vinayak Academy', description: 'Personalised one-to-one online tuition in Maths, Science, English, Hindi and SST for school students across India. Book a free demo with Vinayak Academy.' },
   '/book-demo': { title: 'Book a Free Online Tuition Demo | Vinayak Academy', description: 'Request a free online tuition demo with Ruchi Khandelwal. Tell us your class, subject and learning needs.' },
   '/contact': { title: 'Contact Vinayak Academy | Online Tuition Enquiries', description: 'Contact Vinayak Academy about online classes, subjects, fees and timings. Reach out by phone, WhatsApp or enquiry form.' },
+  '/free-learning-assessment': { title: 'Free Maths & Science Learning Assessment for Classes 6–8 | Vinayak Academy', description: 'Take a free five-question online Maths or Science assessment for Classes 6, 7 or 8. Instant score, explained answers and practice suggestions. No registration.' },
   '/lcm-hcf-word-problems': { title: 'LCM and HCF Word Problems with Answers | Classes 6–8', description: 'Learn when to use LCM or HCF through solved examples and five original practice questions with answers. Free maths guide for Classes 6–8.' },
   '/faq': { title: 'Online Tuition FAQs | Vinayak Academy', description: 'Find answers about Vinayak Academy’s online tuition, free demo classes, class scheduling, fees and learning support.' },
 };

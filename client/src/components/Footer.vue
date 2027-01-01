@@ -82,6 +82,7 @@ function goContact(e) {
                 >Contact us</a
               >
             </li>
+            <li><RouterLink to="/free-learning-assessment" class="text-white/80 hover:text-accent transition">Free learning assessment</RouterLink></li>
             <li>
               <a
                 href="/book-demo"
